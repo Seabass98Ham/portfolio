@@ -216,29 +216,30 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 40px 32px;
+      gap: 16px;
       list-style: none;
     }
 
     .stat {
-      border-top: 1px solid #ddd;
-      padding-top: 20px;
+      background: #f6f6f6;
+      border-radius: 16px;
+      padding: 24px 22px 22px;
     }
 
     .stat-value {
       display: block;
-      font-size: 2.5rem;
-      font-weight: 500;
+      font-size: 2.4rem;
+      font-weight: 800;
       line-height: 1.1;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.04em;
       font-variant-numeric: tabular-nums;
       color: #111;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .stat-label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #555;
       line-height: 1.45;
     }
@@ -345,11 +346,17 @@
       }
 
       .stats {
-        gap: 32px 20px;
+        gap: 12px;
+      }
+
+      .stat {
+        padding: 20px 16px 18px;
+        border-radius: 14px;
       }
 
       .stat-value {
-        font-size: 2rem;
+        font-size: 1.75rem;
+        letter-spacing: 0.03em;
       }
 
       .stat-label {
@@ -406,20 +413,20 @@
       <h2 id="numbers-title">By the numbers</h2>
       <ul class="stats">
         <li class="stat reveal">
-          <span class="stat-value" data-count="40" data-suffix="K">40K</span>
-          <span class="stat-label">LinkedIn community managed</span>
-        </li>
-        <li class="stat reveal">
-          <span class="stat-value" data-count="100" data-prefix="$" data-suffix="K">$100K</span>
-          <span class="stat-label">Google Ads Grants budget managed</span>
-        </li>
-        <li class="stat reveal">
           <span class="stat-value" data-count="150" data-suffix="%">150%</span>
           <span class="stat-label">of fundraising goal reached ($21K raised)</span>
         </li>
         <li class="stat reveal">
-          <span class="stat-value" data-count="50" data-prefix="+" data-suffix="%">+50%</span>
-          <span class="stat-label">ad impressions, year over year</span>
+          <span class="stat-value" data-count="12" data-prefix="+" data-suffix="%">+12%</span>
+          <span class="stat-label">Google Ads conversion rate, year over year</span>
+        </li>
+        <li class="stat reveal">
+          <span class="stat-value" data-count="3.72" data-decimals="2" data-prefix="+" data-suffix="%">+3.72%</span>
+          <span class="stat-label">LinkedIn community growth in 6 months (~40K followers)</span>
+        </li>
+        <li class="stat reveal">
+          <span class="stat-value" data-count="2000" data-suffix="+">2,000+</span>
+          <span class="stat-label">stakeholders kept informed through a cyberattack crisis</span>
         </li>
       </ul>
     </section>
@@ -474,7 +481,9 @@
       }
 
       function format(el, n) {
-        el.textContent = (el.dataset.prefix || '') + n + (el.dataset.suffix || '');
+        var decimals = parseInt(el.dataset.decimals || '0', 10);
+        var text = n.toLocaleString('en-CA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        el.textContent = (el.dataset.prefix || '') + text + (el.dataset.suffix || '');
       }
 
       function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
@@ -488,7 +497,8 @@
           requestAnimationFrame(function step(now) {
             if (start === null) start = now;
             var t = Math.min((now - start) / duration, 1);
-            format(el, Math.round(easeOutCubic(t) * target));
+            var f = Math.pow(10, parseInt(el.dataset.decimals || '0', 10));
+            format(el, Math.round(easeOutCubic(t) * target * f) / f);
             if (t < 1) requestAnimationFrame(step);
           });
         }, delay);
