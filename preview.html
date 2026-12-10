@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sébastien Hamdy | Marketing, Design & Photography</title>
+  <meta name="description" content="Portfolio of Sébastien Hamdy: MSc student in Marketing & E-Commerce at HEC Montréal, communications consultant, photographer and graphic designer.">
+  <meta name="author" content="Sébastien Hamdy">
+  <!-- PREVIEW COPY of index.html: unlinked and kept out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sébastien Hamdy">
+  <meta property="og:title" content="Sébastien Hamdy | Marketing, Design & Photography">
+  <meta property="og:description" content="Portfolio of Sébastien Hamdy: MSc student in Marketing & E-Commerce at HEC Montréal, communications consultant, photographer and graphic designer.">
+  <meta property="og:url" content="https://sebastienhamdy.ca/">
+  <meta property="og:image" content="https://sebastienhamdy.ca/profile.jpeg">
+  <meta property="og:image:alt" content="Portrait of Sébastien Hamdy">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sébastien Hamdy | Marketing, Design & Photography">
+  <meta name="twitter:description" content="Portfolio of Sébastien Hamdy: MSc student in Marketing & E-Commerce at HEC Montréal, communications consultant, photographer and graphic designer.">
+  <meta name="twitter:image" content="https://sebastienhamdy.ca/profile.jpeg">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sébastien Hamdy",
+    "url": "https://sebastienhamdy.ca/",
+    "image": "https://sebastienhamdy.ca/profile.jpeg",
+    "jobTitle": "Communications Consultant",
+    "worksFor": { "@type": "Organization", "name": "Talent Beyond Boundaries", "url": "https://talentbeyondboundaries.org" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "HEC Montréal" },
+    "sameAs": ["https://www.linkedin.com/in/s%C3%A9bastien-h-a75829300/"]
+  }
+  </script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: "Avenir", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #111;
+      background: #fff;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .non-nav-link {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 40px;
+      font-size: 0.9rem;
+    }
+
+    header .name {
+      letter-spacing: 0.15rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    nav a,
+    header .name {
+      transition: opacity 0.2s ease;
+
+    }
+
+    nav a:hover,
+    header .name:hover {
+      opacity: 0.5;
+    }
+
+    /* Menu toggle + close buttons (only shown on mobile) */
+    .menu-toggle,
+    .menu-close {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 8px;
+      margin: -8px;
+      color: inherit;
+      cursor: pointer;
+      line-height: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .menu-toggle:hover,
+    .menu-close:hover {
+      opacity: 0.5;
+    }
+
+    .menu-toggle:focus-visible,
+    .menu-close:focus-visible,
+    nav a:focus-visible,
+    .name:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 4px;
+    }
+
+    .menu-toggle svg,
+    .menu-close svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      animation: fade-in 0.6s ease-out both;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px 80px;
+    }
+
+    /* Intro fills most of the first screen; the top of "By the numbers" peeks in below it */
+    .hero {
+      width: 100%;
+      min-height: calc(100vh - 190px);
+      min-height: calc(100svh - 190px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .bio {
+      max-width: 560px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .bio img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 0 47px 8px;
+      background: #eee;
+      outline: 2px dotted #555;
+      outline-offset: 6px;
+    }
+
+    .bio h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .bio p {
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* By the numbers */
+    .numbers {
+      max-width: 560px;
+      width: 100%;
+      padding: 24px 0 40px;
+    }
+
+    .numbers h2 {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.15rem;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 32px;
+      list-style: none;
+    }
+
+    .stat {
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    /* Scroll reveal: only applied when JS is running (html.js), so content is never hidden without it */
+    .js .numbers .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js .numbers.in-view .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .numbers.in-view .stat:nth-child(2) { transition-delay: 0.1s; }
+    .js .numbers.in-view .stat:nth-child(3) { transition-delay: 0.2s; }
+    .js .numbers.in-view .stat:nth-child(4) { transition-delay: 0.3s; }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main { animation: none; }
+      .js .numbers .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 40px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    footer a {
+      transition: opacity 0.2s ease;
+    }
+
+    footer a:hover {
+      opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      header,
+      footer {
+        padding: 24px;
+      }
+
+      header {
+        align-items: center;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      /* Full-screen white overlay menu */
+      nav {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+      }
+
+      nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.25s ease, visibility 0s;
+      }
+
+      .menu-close {
+        display: block;
+        position: absolute;
+        top: 32px;
+        right: 32px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        font-size: 1.5rem;
+      }
+
+      .hero {
+        min-height: calc(100vh - 150px);
+        min-height: calc(100svh - 150px);
+      }
+
+      .stats {
+        gap: 32px 20px;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="name">SÉBASTIEN HAMDY</a>
+
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+
+    <nav id="site-nav" aria-label="Main">
+      <button class="menu-close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <ul>
+        <li><a href="/graphic-design">graphic design</a></li>
+        <li><a href="/photography">photography</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+    <section class="bio">
+      <img src="profile.jpeg" alt="Portrait of Sébastien Hamdy" width="200" height="200">
+      <h1>Hi, I'm Seb 👋</h1>
+      <p>
+        I'm an MSc student in Marketing & E-Commerce at HEC Montréal and 
+        a Communications Officer at Talent Beyond Boundaries.
+        My research interests lie at the intersection of performance marketing and sustainable development, 
+        with a particular focus on advertising's carbon footprint in AI engines. 
+        <br><br>
+        Beyond work, you'll often find me on the soccer pitch with the Gugus, 
+        one of McGill's oldest intramural soccer clubs. A creative at heart, I'm also a hobbyist photographer and graphic designer.
+        <br><br>
+        Get in touch via <span><a class="non-nav-link" href="mailto:sebastien.hamdy@gmail.com">email</a></span>, or connect with me on <span><a class="non-nav-link" href="https://www.linkedin.com/in/s%C3%A9bastien-h-a75829300/">LinkedIn.</a></span>
+      </p>
+    </section>
+    </div>
+
+    <!-- Final values are written in the HTML so they show without JS; the script counts up to them -->
+    <section class="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">By the numbers</h2>
+      <ul class="stats">
+        <li class="stat reveal">
+          <span class="stat-value" data-count="40" data-suffix="K">40K</span>
+          <span class="stat-label">LinkedIn community managed</span>
+        </li>
+        <li class="stat reveal">
+          <span class="stat-value" data-count="100" data-prefix="$" data-suffix="K">$100K</span>
+          <span class="stat-label">Google Ads Grants budget managed</span>
+        </li>
+        <li class="stat reveal">
+          <span class="stat-value" data-count="150" data-suffix="%">150%</span>
+          <span class="stat-label">of fundraising goal reached ($21K raised)</span>
+        </li>
+        <li class="stat reveal">
+          <span class="stat-value" data-count="50" data-prefix="+" data-suffix="%">+50%</span>
+          <span class="stat-label">ad impressions, year over year</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>made with &hearts;</span>
+    <a href="https://www.linkedin.com/in/s%C3%A9bastien-h-a75829300/" rel="noopener" target="_blank">LinkedIn</a>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.menu-toggle');
+      var close = document.querySelector('.menu-close');
+      var nav = document.getElementById('site-nav');
+      if (!toggle || !close || !nav) return;
+
+      function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        (open ? close : toggle).focus();
+      }
+
+      toggle.addEventListener('click', function () { setOpen(true); });
+      close.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+      });
+      // Close the overlay when a link is tapped (e.g. same-page link) or the viewport grows past mobile
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setOpen(false);
+      });
+      window.matchMedia('(min-width: 601px)').addEventListener('change', function (e) {
+        if (e.matches && nav.classList.contains('is-open')) setOpen(false);
+      });
+    })();
+  </script>
+
+  <script>
+    // "By the numbers": reveal the section and count each figure up when it scrolls into view.
+    (function () {
+      var section = document.querySelector('.numbers');
+      if (!section) return;
+      var values = section.querySelectorAll('.stat-value[data-count]');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // No observer support or reduced motion: leave the final values from the HTML in place
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        section.classList.add('in-view');
+        return;
+      }
+
+      function format(el, n) {
+        el.textContent = (el.dataset.prefix || '') + n + (el.dataset.suffix || '');
+      }
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function countUp(el, delay) {
+        var target = parseFloat(el.dataset.count);
+        var duration = 1600;
+        var start = null;
+        format(el, 0);
+        setTimeout(function () {
+          requestAnimationFrame(function step(now) {
+            if (start === null) start = now;
+            var t = Math.min((now - start) / duration, 1);
+            format(el, Math.round(easeOutCubic(t) * target));
+            if (t < 1) requestAnimationFrame(step);
+          });
+        }, delay);
+      }
+
+      // Start every figure at zero until the section is seen
+      values.forEach(function (el) { format(el, 0); });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          section.classList.add('in-view');
+          values.forEach(function (el, i) { countUp(el, 150 + i * 100); });
+          observer.disconnect(); // run once
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(section);
+    })();
+  </script>
+
+</body>
+</html>
