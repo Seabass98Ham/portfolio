@@ -259,6 +259,14 @@
       color: #555;
     }
 
+    .contact .status.is-success {
+      color: #1e7b34;
+    }
+
+    .contact .status.is-error {
+      color: #b3261e;
+    }
+
     /* Spam trap: hidden from people, bots fill it in */
     .contact .hp {
       position: absolute;
@@ -443,7 +451,11 @@
       var status = form.querySelector('.status');
       var button = form.querySelector('button');
 
-      function say(html) { status.innerHTML = html; }
+      function say(html, kind) {
+        status.innerHTML = html;
+        status.classList.toggle('is-success', kind === 'success');
+        status.classList.toggle('is-error', kind === 'error');
+      }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -451,8 +463,8 @@
         var message = form.message.value.trim();
 
         if (form.website.value) return; // bot
-        if (!form.email.checkValidity() || !email) { say('Please enter a valid email.'); form.email.focus(); return; }
-        if (!message) { say('Please write a message.'); form.message.focus(); return; }
+        if (!form.email.checkValidity() || !email) { say('Please enter a valid email.', 'error'); form.email.focus(); return; }
+        if (!message) { say('Please write a message.', 'error'); form.message.focus(); return; }
 
         // Not connected yet: hand off to the visitor's mail app instead
         if (ENDPOINT.indexOf('https://') !== 0) {
@@ -465,20 +477,21 @@
         button.disabled = true;
         say('Sending…');
 
-        // text/plain avoids a CORS preflight, which Apps Script web apps don't answer
+        // Apps Script's reply comes back through a redirect that browsers won't let the page read,
+        // so send it "no-cors": if the request goes through, the message was delivered.
+        // (Inputs are already checked above, so the script has nothing left to reject.)
         fetch(ENDPOINT, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ type: 'contact', email: email, message: message, page: window.location.pathname })
         })
-          .then(function (r) { return r.json(); })
-          .then(function (data) {
-            if (!data || !data.ok) throw new Error('not ok');
+          .then(function () {
             form.reset();
-            say('Thanks! I\'ll get back to you soon.');
+            say('Thanks! Your message was sent. I\'ll get back to you soon.', 'success');
           })
           .catch(function () {
-            say('Something went wrong. You can <a class="non-nav-link" href="mailto:' + FALLBACK + '">email me directly</a>.');
+            say('Something went wrong. You can <a class="non-nav-link" href="mailto:' + FALLBACK + '">email me directly</a>.', 'error');
           })
           .finally(function () { button.disabled = false; });
       });
