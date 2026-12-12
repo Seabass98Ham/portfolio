@@ -153,7 +153,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 56px;
+      gap: 28px;
       padding: 40px 24px 80px;
     }
 
@@ -189,15 +189,6 @@
     .contact {
       max-width: 560px;
       width: 100%;
-    }
-
-    .contact h2 {
-      font-size: 0.8rem;
-      font-weight: 400;
-      letter-spacing: 0.15rem;
-      text-transform: uppercase;
-      color: #777;
-      margin-bottom: 20px;
     }
 
     .contact form {
@@ -392,8 +383,7 @@
       </p>
     </section>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Say hi</h2>
+    <section class="contact" aria-label="Contact form">
       <form id="contact-form" novalidate>
         <label class="visually-hidden" for="contact-email">Your email</label>
         <input id="contact-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
@@ -445,7 +435,7 @@
   <script>
     // Quick contact form: posts to a Google Apps Script web app, which emails the message to Seb.
     (function () {
-      var ENDPOINT = ''; // paste the Apps Script /exec URL here
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwAzMPZw4dnRsvyRUqcxpJ6yw8x9hU66T1DvdJa10n_eoTAW3W8mS7_vCcAC00IR7Bt8Q/exec';
       var FALLBACK = 'sebastien.hamdy@gmail.com';
 
       var form = document.getElementById('contact-form');
