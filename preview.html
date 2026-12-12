@@ -24,8 +24,6 @@
   <meta name="twitter:description" content="Portfolio of Sébastien Hamdy: MSc student in Marketing & E-Commerce at HEC Montréal, communications consultant, photographer and graphic designer.">
   <meta name="twitter:image" content="https://sebastienhamdy.ca/profile.jpeg">
 
-  <script>document.documentElement.classList.add('js');</script>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,23 +152,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 24px 80px;
-    }
-
-    /* Intro fills most of the first screen; the top of "By the numbers" peeks in below it */
-    .hero {
-      width: 100%;
-      min-height: calc(100vh - 190px);
-      min-height: calc(100svh - 190px);
-      display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 40px 0;
+      gap: 56px;
+      padding: 40px 24px 80px;
     }
 
     .bio {
       max-width: 560px;
-      width: 100%;
       text-align: left;
     }
 
@@ -197,68 +185,94 @@
       font-size: 1rem;
     }
 
-    /* By the numbers */
-    .numbers {
+    /* Quick contact */
+    .contact {
       max-width: 560px;
       width: 100%;
-      padding: 24px 0 40px;
     }
 
-    .numbers h2 {
+    .contact h2 {
       font-size: 0.8rem;
       font-weight: 400;
       letter-spacing: 0.15rem;
       text-transform: uppercase;
       color: #777;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      list-style: none;
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .stat {
-      background: #f6f6f6;
-      border-radius: 16px;
-      padding: 24px 22px 22px;
-    }
-
-    .stat-value {
-      display: block;
-      font-size: 2.4rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      font: inherit;
       color: #111;
-      margin-bottom: 10px;
+      background: #f6f6f6;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .stat-label {
-      display: block;
-      font-size: 0.88rem;
+    .contact textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact input::placeholder,
+    .contact textarea::placeholder {
+      color: #999;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: #111;
+    }
+
+    .contact .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact button {
+      font: inherit;
+      font-size: 0.9rem;
+      letter-spacing: 0.05rem;
+      color: #fff;
+      background: #111;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact button:hover { opacity: 0.75; }
+    .contact button:disabled { opacity: 0.4; cursor: default; }
+
+    .contact button:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 4px;
+    }
+
+    .contact .status {
+      font-size: 0.9rem;
       color: #555;
-      line-height: 1.45;
     }
 
-    /* Scroll reveal: only applied when JS is running (html.js), so content is never hidden without it */
-    .js .numbers .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    /* Spam trap: hidden from people, bots fill it in */
+    .contact .hp {
+      position: absolute;
+      left: -9999px;
     }
-
-    .js .numbers.in-view .reveal {
-      opacity: 1;
-      transform: none;
-    }
-
-    .js .numbers.in-view .stat:nth-child(2) { transition-delay: 0.1s; }
-    .js .numbers.in-view .stat:nth-child(3) { transition-delay: 0.2s; }
-    .js .numbers.in-view .stat:nth-child(4) { transition-delay: 0.3s; }
 
     @keyframes fade-in {
       from { opacity: 0; }
@@ -267,11 +281,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       main { animation: none; }
-      .js .numbers .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
     }
 
     /* Footer */
@@ -340,29 +349,6 @@
         font-size: 1.5rem;
       }
 
-      .hero {
-        min-height: calc(100vh - 150px);
-        min-height: calc(100svh - 150px);
-      }
-
-      .stats {
-        gap: 12px;
-      }
-
-      .stat {
-        padding: 20px 16px 18px;
-        border-radius: 14px;
-      }
-
-      .stat-value {
-        font-size: 1.75rem;
-        letter-spacing: 0.03em;
-      }
-
-      .stat-label {
-        font-size: 0.85rem;
-      }
-
       body.menu-open {
         overflow: hidden;
       }
@@ -390,7 +376,6 @@
   </header>
 
   <main>
-    <div class="hero">
     <section class="bio">
       <img src="profile.jpeg" alt="Portrait of Sébastien Hamdy" width="200" height="200">
       <h1>Hi, I'm Seb 👋</h1>
@@ -403,32 +388,23 @@
         Beyond work, you'll often find me on the soccer pitch with the Gugus, 
         one of McGill's oldest intramural soccer clubs. A creative at heart, I'm also a hobbyist photographer and graphic designer.
         <br><br>
-        Get in touch via <span><a class="non-nav-link" href="mailto:sebastien.hamdy@gmail.com">email</a></span>, or connect with me on <span><a class="non-nav-link" href="https://www.linkedin.com/in/s%C3%A9bastien-h-a75829300/">LinkedIn.</a></span>
+        Drop me a message below, or connect with me on <span><a class="non-nav-link" href="https://www.linkedin.com/in/s%C3%A9bastien-h-a75829300/">LinkedIn.</a></span>
       </p>
     </section>
-    </div>
 
-    <!-- Final values are written in the HTML so they show without JS; the script counts up to them -->
-    <section class="numbers" aria-labelledby="numbers-title">
-      <h2 id="numbers-title">By the numbers</h2>
-      <ul class="stats">
-        <li class="stat reveal">
-          <span class="stat-value" data-count="150" data-suffix="%">150%</span>
-          <span class="stat-label">of fundraising goal reached ($21K raised)</span>
-        </li>
-        <li class="stat reveal">
-          <span class="stat-value" data-count="12" data-prefix="+" data-suffix="%">+12%</span>
-          <span class="stat-label">Google Ads conversion rate, year over year</span>
-        </li>
-        <li class="stat reveal">
-          <span class="stat-value" data-count="3.72" data-decimals="2" data-prefix="+" data-suffix="%">+3.72%</span>
-          <span class="stat-label">LinkedIn community growth in 6 months (~40K followers)</span>
-        </li>
-        <li class="stat reveal">
-          <span class="stat-value" data-count="2000" data-suffix="+">2,000+</span>
-          <span class="stat-label">stakeholders kept informed through a cyberattack crisis</span>
-        </li>
-      </ul>
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hi</h2>
+      <form id="contact-form" novalidate>
+        <label class="visually-hidden" for="contact-email">Your email</label>
+        <input id="contact-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <label class="visually-hidden" for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" placeholder="Your message" maxlength="3000" required></textarea>
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <button type="submit">Send</button>
+          <span class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -467,56 +443,91 @@
   </script>
 
   <script>
-    // "By the numbers": reveal the section and count each figure up when it scrolls into view.
+    // Quick contact form: posts to a Google Apps Script web app, which emails the message to Seb.
     (function () {
-      var section = document.querySelector('.numbers');
-      if (!section) return;
-      var values = section.querySelectorAll('.stat-value[data-count]');
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ENDPOINT = ''; // paste the Apps Script /exec URL here
+      var FALLBACK = 'sebastien.hamdy@gmail.com';
 
-      // No observer support or reduced motion: leave the final values from the HTML in place
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        section.classList.add('in-view');
-        return;
-      }
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var status = form.querySelector('.status');
+      var button = form.querySelector('button');
 
-      function format(el, n) {
-        var decimals = parseInt(el.dataset.decimals || '0', 10);
-        var text = n.toLocaleString('en-CA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        el.textContent = (el.dataset.prefix || '') + text + (el.dataset.suffix || '');
-      }
+      function say(html) { status.innerHTML = html; }
 
-      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
 
-      function countUp(el, delay) {
-        var target = parseFloat(el.dataset.count);
-        var duration = 1600;
-        var start = null;
-        format(el, 0);
-        setTimeout(function () {
-          requestAnimationFrame(function step(now) {
-            if (start === null) start = now;
-            var t = Math.min((now - start) / duration, 1);
-            var f = Math.pow(10, parseInt(el.dataset.decimals || '0', 10));
-            format(el, Math.round(easeOutCubic(t) * target * f) / f);
-            if (t < 1) requestAnimationFrame(step);
-          });
-        }, delay);
-      }
+        if (form.website.value) return; // bot
+        if (!form.email.checkValidity() || !email) { say('Please enter a valid email.'); form.email.focus(); return; }
+        if (!message) { say('Please write a message.'); form.message.focus(); return; }
 
-      // Start every figure at zero until the section is seen
-      values.forEach(function (el) { format(el, 0); });
+        // Not connected yet: hand off to the visitor's mail app instead
+        if (ENDPOINT.indexOf('https://') !== 0) {
+          window.location.href = 'mailto:' + FALLBACK +
+            '?subject=' + encodeURIComponent('Hello from sebastienhamdy.ca') +
+            '&body=' + encodeURIComponent(message + '\n\n— ' + email);
+          return;
+        }
 
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          section.classList.add('in-view');
-          values.forEach(function (el, i) { countUp(el, 150 + i * 100); });
-          observer.disconnect(); // run once
+        button.disabled = true;
+        say('Sending…');
+
+        // text/plain avoids a CORS preflight, which Apps Script web apps don't answer
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'contact', email: email, message: message, page: window.location.pathname })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) throw new Error('not ok');
+            form.reset();
+            say('Thanks! I\'ll get back to you soon.');
+          })
+          .catch(function () {
+            say('Something went wrong. You can <a class="non-nav-link" href="mailto:' + FALLBACK + '">email me directly</a>.');
+          })
+          .finally(function () { button.disabled = false; });
+      });
+    })();
+  </script>
+
+  <script>
+    // Logs visits that arrive with a ?utm_source=... tag (e.g. from the CV) to a Google Sheet via Apps Script.
+    (function () {
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSdLWtTbbtnyUEw7WISwD7emPICLFnQ0bBYqsTAvb3REK6FbtPbnPmxjka1a2wfLg/exec';
+      if (ENDPOINT.indexOf('https://') !== 0) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var source = params.get('utm_source');
+      if (!source) return;
+
+      // Count each browser session once, so refreshes don't inflate the numbers
+      try {
+        if (sessionStorage.getItem('utm_logged')) return;
+        sessionStorage.setItem('utm_logged', '1');
+      } catch (e) {}
+
+      var payload = JSON.stringify({
+        utm_source: source,
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        page: window.location.pathname
+      });
+
+      // text/plain avoids a CORS preflight, which Apps Script web apps don't answer
+      try {
+        fetch(ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload,
+          keepalive: true
         });
-      }, { threshold: 0.35 });
-
-      observer.observe(section);
+      } catch (e) {}
     })();
   </script>
 
